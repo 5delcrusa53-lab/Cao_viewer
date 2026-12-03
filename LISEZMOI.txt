@@ -1,0 +1,39 @@
+MECACHROME CAO — PACK D'INSTALLATION
+=====================================
+
+Contenu
+  index.html             l'application complète (fonctionne aussi seule, en double-cliquant)
+  manifest.webmanifest   description de l'application (nom, icônes, fichiers associés)
+  sw.js                  fonctionnement hors ligne après la première ouverture
+  *.png                  icônes de l'application
+
+  Tous les fichiers vont à la racine du dépôt / du dossier web (aucun sous-dossier).
+
+Pourquoi un pack ?
+  Un navigateur n'accepte d'installer une application que si elle est ouverte
+  depuis une adresse web (https://… ou un serveur interne), pas depuis un fichier
+  local. Une fois installée, elle fonctionne hors ligne et rien n'est envoyé.
+
+1) Mettre le dossier en ligne (une seule fois)
+   - Serveur interne / intranet (IIS, Apache, NAS…) : copier tout le dossier
+     dans un répertoire web, par exemple https://intranet/cao/
+     (IIS : ajouter le type MIME  .webmanifest -> application/manifest+json)
+   - ou GitHub Pages : créer un dépôt, y déposer le contenu du dossier,
+     activer Pages (Settings > Pages > branche main).
+
+2) Installer sur PC (Chrome ou Edge)
+   - Ouvrir l'adresse, puis cliquer « Installer » dans l'application
+     (ou l'icône d'installation à droite de la barre d'adresse).
+   - Raccourci sur le bureau et dans le menu Démarrer, fenêtre dédiée.
+   - Clic droit sur un .stp / .igs / .stl > Ouvrir avec > Mecachrome CAO.
+
+3) Installer sur Android (Chrome)
+   - Ouvrir l'adresse, bouton « Installer » ou menu ⋮ > Installer l'application.
+
+4) APK Android plein écran (facultatif)
+   - Aller sur https://www.pwabuilder.com, coller l'adresse de l'application,
+     Package for stores > Android > Generate Package.
+
+Mise à jour
+   - Remplacer index.html (et sw.js) sur le serveur : les postes récupèrent
+     la nouvelle version à la prochaine ouverture avec le réseau.
